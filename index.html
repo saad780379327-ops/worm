@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP SAAD - HACKER MODE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            font-family: 'Share Tech Mono', monospace;
+            background: #000;
+            cursor: none;
+        }
+
+        /* خلفية Matrix */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hacker-pulse {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, #000 100%);
+            z-index: -1;
+            animation: pulse 8s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+
+        /* العين المرعبة */
+        .haunted-eye {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 70px;
+            height: 70px;
+            background: #000;
+            border: 3px solid #0f0;
+            border-radius: 50%;
+            z-index: 9999;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+            animation: eyePulse 2s ease infinite;
+            transition: all 0.1s ease;
+            pointer-events: none;
+        }
+
+        .haunted-eye::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            background: #0f0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease;
+            box-shadow: 0 0 20px #0f0;
+        }
+
+        .haunted-eye::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.9;
+            animation: eyeBlink 3s ease infinite;
+        }
+
+        .haunted-eye.blink {
+            transform: scaleY(0.1);
+            opacity: 0.7;
+        }
+
+        .haunted-eye.follow {
+            border-color: #ff0;
+            box-shadow: 0 0 40px #ff0, 0 0 80px #f00;
+        }
+
+        .haunted-eye.hide {
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        @keyframes eyePulse {
+            0%, 100% { 
+                border-color: #0f0;
+                box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+            }
+            50% { 
+                border-color: #f00;
+                box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+            }
+        }
+
+        @keyframes eyeBlink {
+            0%, 95%, 100% { opacity: 1; }
+            97% { opacity: 0; }
+        }
+
+        /* الزجاج الهاكر */
+        .hacker-glass {
+            background: rgba(0, 20, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #0f0;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2),
+                        0 0 0 1px #0f0 inset;
+        }
+
+        /* الحاوية */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* الهيدر */
+        header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #0f0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #000;
+            box-shadow: 0 0 20px #0f0;
+            animation: iconPulse 2s ease infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 0 20px #0f0; }
+            50% { box-shadow: 0 0 40px #0f0; }
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: #0f0;
+            font-weight: 400;
+        }
+
+        .hacker-text {
+            color: #fff;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        .hacker-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #0f0;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .status-text {
+            color: #0f0;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .hacker-btn {
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: 1px solid #0f0;
+            color: #0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .hacker-btn:hover {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 20px #0f0;
+        }
+
+        /* إحصائيات */
+        .hacker-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            background: rgba(0, 20, 0, 0.5);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0f0;
+            font-size: 0.9rem;
+        }
+
+        .stat-item i {
+            font-size: 1rem;
+        }
+
+        /* حاوية المحادثة */
+        .chat-container {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 15px;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 10px;
+        }
+
+        /* شريط التمرير */
+        .messages::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .messages::-webkit-scrollbar-track {
+            background: #0a0;
+        }
+
+        .messages::-webkit-scrollbar-thumb {
+            background: #0f0;
+            border-radius: 0;
+        }
+
+        /* الرسائل */
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+            animation: glitchIn 0.3s ease;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        @keyframes glitchIn {
+            0% {
+                opacity: 0;
+                transform: translateX(10px);
+                text-shadow: 2px 0 red, -2px 0 blue;
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+                text-shadow: none;
+            }
+        }
+
+        .hacker-avatar {
+            width: 40px;
+            height: 40px;
+            background: #0f0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        .message.user .avatar {
+            background: #f00;
+            box-shadow: 0 0 15px #f00;
+        }
+
+        .hacker-content {
+            background: rgba(0, 30, 0, 0.8);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            padding: 12px;
+            color: #0f0;
+            position: relative;
+        }
+
+        .message.user .message-content {
+            background: rgba(30, 0, 0, 0.8);
+            border-color: #f00;
+            color: #f00;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .hacker-name {
+            color: #0f0;
+            font-weight: bold;
+        }
+
+        .hacker-badge {
+            background: #0f0;
+            color: #000;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            border-radius: 3px;
+        }
+
+        .hacker-greeting {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .prompt {
+            color: #0f0;
+            margin-left: 5px;
+        }
+
+        .matrix-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #0f0, transparent);
+            margin: 10px 0;
+        }
+
+        .hacker-command {
+            margin: 5px 0;
+        }
+
+        .online {
+            color: #0f0;
+            animation: blink 1s infinite;
+        }
+
+        .value {
+            color: #ff0;
+        }
+
+        .hacker-features {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .hacker-features span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+        }
+
+        .time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            display: block;
+            margin-top: 8px;
+        }
+
+        /* تنسيق الأكواد مع زر النسخ */
+        .message-content pre {
+            background: #000;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            border: 1px solid #0f0;
+            position: relative;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .copy-code-btn:hover {
+            background: #fff;
+            box-shadow: 0 0 10px #0f0;
+        }
+
+        .message-content code {
+            font-family: 'Share Tech Mono', monospace;
+            color: #0f0;
+        }
+
+        /* تأثير الكتابة */
+        .typing-text {
+            display: inline;
+            border-left: 2px solid #0f0;
+            animation: cursorBlink 0.7s infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { border-color: #0f0; }
+            50% { border-color: transparent; }
+        }
+
+        /* مؤشر الكتابة */
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+        }
+
+        .typing-indicator.show {
+            display: flex;
+        }
+
+        .hacker-avatar-small {
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f0;
+        }
+
+        .hacker-dots {
+            display: flex;
+            gap: 5px;
+            background: rgba(0, 30, 0, 0.5);
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .hacker-dots span {
+            width: 6px;
+            height: 6px;
+            background: #0f0;
+            border-radius: 0;
+            animation: hackerBounce 1.4s infinite;
+        }
+
+        @keyframes hackerBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 1; }
+            30% { transform: translateY(-5px); opacity: 0.5; }
+        }
+
+        /* منطقة الإدخال */
+        .input-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+        }
+
+        #messageInput {
+            flex: 1;
+            background: #000;
+            border: 1px solid #0f0;
+            padding: 12px 15px;
+            border-radius: 5px;
+            color: #0f0;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            resize: none;
+            max-height: 100px;
+            outline: none;
+        }
+
+        #messageInput:focus {
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        #messageInput::placeholder {
+            color: #0a0;
+        }
+
+        .hacker-send-btn {
+            padding: 10px 20px;
+            background: #000;
+            border: 1px solid #0f0;
+            color: #0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hacker-send-btn:hover {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 20px #0f0;
+        }
+
+        /* الفوتر */
+        .hacker-footer {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .footer-content {
+            color: #0f0;
+            font-size: 0.9rem;
+        }
+
+        .footer-cursor {
+            animation: blink 1s infinite;
+        }
+
+        /* الإشعارات */
+        .hacker-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #000;
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .hacker-notification.show {
+            transform: translateX(0);
+        }
+
+        .hacker-notification i {
+            color: #0f0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .message {
+                max-width: 95%;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.2rem;
+            }
+            
+            .hacker-stats {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .hacker-features {
+                flex-direction: column;
+            }
+            
+            .haunted-eye {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية Matrix المتحركة -->
+    <canvas id="matrixCanvas"></canvas>
+    
+    <!-- العين المرعبة -->
+    <div class="haunted-eye" id="hauntedEye"></div>
+    
+    <!-- تأثير النبض -->
+    <div class="hacker-pulse"></div>
+
+    <div class="container">
+        <!-- الهيدر -->
+        <header class="hacker-glass">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-skull"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>இ༺<span class="hacker-text">VIP SAAD</span>༻இ</h1>
+                    <div class="hacker-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">HACKER MODE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="soundToggle" class="hacker-btn">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button id="themeToggle" class="hacker-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="clearChat" class="hacker-btn">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- شريط المعلومات -->
+        <div class="hacker-stats">
+            <div class="stat-item">
+                <i class="fas fa-terminal"></i>
+                <span id="requestCount">0</span>
+                <span>طلب</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-code"></i>
+                <span id="codeCount">0</span>
+                <span>كود</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-user-secret"></i>
+                <span>vip_saad</span>
+            </div>
+        </div>
+
+        <!-- منطقة عرض الرسائل -->
+        <div class="chat-container hacker-glass" id="chatContainer">
+            <div class="messages" id="messages">
+                <!-- رسالة الترحيب -->
+                <div class="message hacker-message bot">
+                    <div class="avatar hacker-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="message-content hacker-content">
+                        <div class="message-header">
+                            <span class="hacker-name">>_ VIP SAAD</span>
+                            <span class="hacker-badge">ROOT</span>
+                        </div>
+                        <div class="hacker-greeting">
+                            <span class="prompt">$</span> مرحباً بك في عالم الرعب
+                        </div>
+                        <div class="matrix-line"></div>
+                        <p class="hacker-command">>_ system status: <span class="online">ONLINE</span></p>
+                        <p class="hacker-command">>_ user: <span class="value">vip_saad</span></p>
+                        <div class="hacker-features">
+                            <span><i class="fas fa-skull"></i> غير محدود</span>
+                            <span><i class="fas fa-shield"></i> VIP</span>
+                            <span><i class="fas fa-eye"></i> يراقبك</span>
+                        </div>
+                        <span class="time">[الآن]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مؤشر الكتابة -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="avatar hacker-avatar-small">
+                    <i class="fas fa-terminal"></i>
+                </div>
+                <div class="hacker-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة الإدخال -->
+        <div class="input-area hacker-glass">
+            <textarea 
+                id="messageInput" 
+                placeholder="اكتب أمرك هنا..." 
+                rows="1"
+            ></textarea>
+            
+            <button id="sendMessage" class="hacker-send-btn">
+                <i class="fas fa-terminal"></i>
+                <span class="btn-text">تشغيل</span>
+            </button>
+        </div>
+
+        <!-- الفوتر -->
+        <footer class="hacker-footer">
+            <div class="footer-content">
+                <span class="footer-prompt">vip_saad@hack:~$</span>
+                <span class="footer-cursor">_</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== إعدادات VIP SAAD ====================
+        const API_URL = 'https://sii3.top/api/error/wormgpt.php';
+        const API_KEY = 'DarkAI-WormGPT-9A775B691774FAD5F4E66700';
+        const BOT_NAME = '>_ VIP SAAD';
+        const USER_NAME = 'vip_saad';
+
+        // متغيرات عامة
+        let messages = [];
+        let soundEnabled = true;
+        let requestCount = 0;
+        let codeCount = 0;
+        let isTyping = false;
+
+        // عناصر DOM
+        const messagesDiv = document.getElementById('messages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendMessage');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const themeToggle = document.getElementById('themeToggle');
+        const clearChat = document.getElementById('clearChat');
+        const soundToggle = document.getElementById('soundToggle');
+        const requestCountSpan = document.getElementById('requestCount');
+        const codeCountSpan = document.getElementById('codeCount');
+        const hauntedEye = document.getElementById('hauntedEye');
+
+        // ========== العين المرعبة ==========
+        document.addEventListener('mousemove', (e) => {
+            if (!hauntedEye) return;
+            
+            // العين تتبع المؤشر
+            const eye = hauntedEye;
+            const eyeRect = eye.getBoundingClientRect();
+            const eyeX = eyeRect.left + eyeRect.width / 2;
+            const eyeY = eyeRect.top + eyeRect.height / 2;
+            
+            const deltaX = e.clientX - eyeX;
+            const deltaY = e.clientY - eyeY;
+            const angle = Math.atan2(deltaY, deltaX);
+            
+            const distance = Math.min(15, Math.sqrt(deltaX * deltaX + deltaY * deltaY) / 10);
+            const pupilX = Math.cos(angle) * distance;
+            const pupilY = Math.sin(angle) * distance;
+            
+            eye.style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+            
+            // العين ترمش عشوائياً
+            if (Math.random() < 0.01) {
+                eye.classList.add('blink');
+                setTimeout(() => {
+                    eye.classList.remove('blink');
+                }, 200);
+            }
+            
+            // العين تختفي أحياناً
+            if (Math.random() < 0.005) {
+                eye.classList.add('hide');
+                setTimeout(() => {
+                    eye.classList.remove('hide');
+                }, 500);
+            }
+            
+            // العين تتحول للأحمر قرب الزوايا
+            if (e.clientX < 100 || e.clientX > window.innerWidth - 100 ||
+                e.clientY < 100 || e.clientY > window.innerHeight - 100) {
+                eye.classList.add('follow');
+            } else {
+                eye.classList.remove('follow');
+            }
+        });
+
+        // ========== خلفية Matrix ==========
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for(let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        // ========== إنشاء أصوات مرعبة ==========
+        function createScarySound(freq, duration, type = 'sine') {
+            if (!soundEnabled) return;
+            
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.type = type;
+                oscillator.frequency.value = freq;
+                gainNode.gain.value = 0.1;
+                
+                oscillator.start();
+                
+                if (type === 'sawtooth') {
+                    setTimeout(() => {
+                        oscillator.frequency.value = freq * 2;
+                    }, duration * 1000 / 2);
+                }
+                
+                oscillator.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function playSendSound() {
+            createScarySound(880, 0.1, 'sawtooth');
+            showFakeCode();
+        }
+
+        function playReceiveSound() {
+            createScarySound(440, 0.3, 'triangle');
+        }
+
+        function playErrorSound() {
+            createScarySound(110, 0.5, 'square');
+        }
+
+        // ========== إظهار كود وهمي عند الإرسال ==========
+        function showFakeCode() {
+            const fakeCodes = [
+                ">_ INJECTING PAYLOAD...",
+                ">_ BYPASSING FIREWALL...",
+                ">_ ACCESSING MAINFRAME...",
+                ">_ DECRYPTING DATA...",
+                ">_ ESTABLISHING CONNECTION...",
+                ">_ HACKING IN PROGRESS...",
+                ">_ OVERRIDING SECURITY..."
+            ];
+            
+            const randomCode = fakeCodes[Math.floor(Math.random() * fakeCodes.length)];
+            
+            const tempMessage = document.createElement('div');
+            tempMessage.className = 'message system';
+            tempMessage.style.opacity = '0.7';
+            tempMessage.style.animation = 'glitchIn 0.2s ease';
+            tempMessage.innerHTML = `
+                <div class="avatar hacker-avatar-small" style="background: transparent;">
+                    <i class="fas fa-terminal"></i>
+                </div>
+                <div class="message-content" style="background: transparent; border-color: #ff0; color: #ff0;">
+                    ${randomCode}
+                </div>
+            `;
+            
+            messagesDiv.appendChild(tempMessage);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            setTimeout(() => {
+                tempMessage.remove();
+            }, 1500);
+        }
+
+        // ========== تأثير الكتابة حرف حرف ==========
+        async function typeWriterEffect(text, element, speed = 50) {
+            return new Promise(resolve => {
+                let i = 0;
+                element.innerHTML = '';
+                element.classList.add('typing-text');
+                
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    } else {
+                        element.classList.remove('typing-text');
+                        resolve();
+                    }
+                }
+                
+                type();
+            });
+        }
+
+        // ========== نسخ الكود ==========
+        function addCopyButtons() {
+            document.querySelectorAll('pre').forEach(pre => {
+                if (!pre.querySelector('.copy-code-btn')) {
+                    const button = document.createElement('button');
+                    button.className = 'copy-code-btn';
+                    button.innerHTML = '<i class="fas fa-copy"></i> نسخ';
+                    
+                    button.onclick = () => {
+                        const code = pre.textContent;
+                        navigator.clipboard.writeText(code).then(() => {
+                            button.innerHTML = '<i class="fas fa-check"></i> تم';
+                            playReceiveSound();
+                            setTimeout(() => {
+                                button.innerHTML = '<i class="fas fa-copy"></i> نسخ';
+                            }, 2000);
+                            showNotification('✅ تم نسخ الكود', 'success');
+                        });
+                    };
+                    
+                    pre.style.position = 'relative';
+                    pre.appendChild(button);
+                }
+            });
+        }
+
+        // ========== تحديث الإحصائيات ==========
+        function updateStats() {
+            requestCountSpan.textContent = requestCount;
+            codeCountSpan.textContent = codeCount;
+        }
+
+        // ========== تهيئة التطبيق ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            loadChat();
+            checkConnection();
+            updateStats();
+            
+            setupEventListeners();
+            showNotification('👁️ العين تراقبك...', 'info');
+        });
+
+        // ========== إعداد مستمعي الأحداث ==========
+        function setupEventListeners() {
+            sendBtn.addEventListener('click', sendMessage);
+            
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            themeToggle.addEventListener('click', toggleTheme);
+            clearChat.addEventListener('click', clearChatHistory);
+            
+            soundToggle.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundToggle.innerHTML = soundEnabled ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
+                showNotification(soundEnabled ? '🔊 الصوت مفعل' : '🔇 الصوت معطل', 'info');
+            });
+            
+            messageInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+        }
+
+        // ========== فحص الاتصال ==========
+        function checkConnection() {
+            if (!navigator.onLine) {
+                playErrorSound();
+                showNotification('❌ SYSTEM OFFLINE', 'error');
+                addMessageToUI('⚠️ SYSTEM OFFLINE - تحقق من الاتصال', 'bot', true);
+            }
+        }
+
+        // ========== تبديل الثيم ==========
+        function toggleTheme() {
+            // الثيم ثابت للهاكر
+        }
+
+        // ========== مسح المحادثة ==========
+        function clearChatHistory() {
+            if (confirm('هل أنت متأكد من مسح جميع الرسائل؟')) {
+                messages = [];
+                saveChat();
+                renderMessages();
+                playErrorSound();
+                showNotification('💀 تم مسح المحادثة', 'success');
+            }
+        }
+
+        // ========== إرسال الرسالة ==========
+        async function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+            
+            if (!navigator.onLine) {
+                playErrorSound();
+                showNotification('❌ لا يوجد اتصال بالإنترنت', 'error');
+                return;
+            }
+            
+            playSendSound();
+            addMessageToUI(text, 'user');
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            
+            requestCount++;
+            updateStats();
+            
+            try {
+                typingIndicator.classList.add('show');
+                
+                const formData = new URLSearchParams();
+                formData.append('key', API_KEY);
+                formData.append('text', text);
+                
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString()
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`خطأ: ${response.status}`);
+                }
+                
+                const data = await response.text();
+                
+                typingIndicator.classList.remove('show');
+                
+                let botResponse = data;
+                try {
+                    const jsonData = JSON.parse(data);
+                    if (jsonData.response) botResponse = jsonData.response;
+                    else if (jsonData.message) botResponse = jsonData.message;
+                    else if (jsonData.text) botResponse = jsonData.text;
+                    else if (jsonData.error) {
+                        botResponse = `❌ ${jsonData.error}`;
+                        playErrorSound();
+                    }
+                } catch (e) {}
+                
+                if (botResponse.includes('```') || botResponse.includes('def ') || botResponse.includes('import ')) {
+                    codeCount++;
+                    updateStats();
+                }
+                
+                await addMessageWithTyping(botResponse, 'bot');
+                playReceiveSound();
+                
+                messages.push(
+                    { role: 'user', content: text, time: new Date() },
+                    { role: 'bot', content: botResponse, time: new Date() }
+                );
+                
+                if (messages.length > 50) {
+                    messages = messages.slice(-50);
+                }
+                
+                saveChat();
+                
+            } catch (error) {
+                console.error('❌ خطأ:', error);
+                typingIndicator.classList.remove('show');
+                playErrorSound();
+                addMessageToUI(`❌ SYSTEM ERROR: ${error.message}`, 'bot', true);
+                showNotification('فشل الاتصال', 'error');
+            }
+        }
+
+        // ========== إضافة رسالة مع تأثير الكتابة ==========
+        async function addMessageWithTyping(content, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            
+            let formattedContent = formatMessage(content);
+            
+            if (sender === 'bot') {
+                messageDiv.innerHTML = `
+                    <div class="avatar hacker-avatar">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div class="message-content hacker-content">
+                        <div class="message-header">
+                            <span class="hacker-name">${BOT_NAME}</span>
+                            <span class="hacker-badge">ROOT</span>
+                        </div>
+                        <div class="bot-response"></div>
+                        <span class="time">[${time}]</span>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="avatar hacker-avatar" style="background: #f00; box-shadow: 0 0 15px #f00;">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="message-content" style="background: rgba(30,0,0,0.8); border-color: #f00; color: #f00;">
+                        ${formattedContent}
+                        <span class="time">[${time}]</span>
+                    </div>
+                `;
+            }
+            
+            messagesDiv.appendChild(messageDiv);
+            
+            if (sender === 'bot') {
+                const responseDiv = messageDiv.querySelector('.bot-response');
+                const plainText = content.replace(/<[^>]*>/g, '');
+                await typeWriterEffect(plainText, responseDiv, 30);
+                responseDiv.innerHTML = formattedContent;
+            }
+            
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            setTimeout(addCopyButtons, 100);
+        }
+
+        // ========== إضافة رسالة عادية ==========
+        function addMessageToUI(content, sender, isError = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            
+            let formattedContent = formatMessage(content);
+            
+            if (sender === 'bot') {
+                messageDiv.innerHTML = `
+                    <div class="avatar hacker-avatar">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div class="message-content hacker-content">
+                        <div class="message-header">
+                            <span class="hacker-name">${BOT_NAME}</span>
+                            <span class="hacker-badge">ROOT</span>
+                        </div>
+                        ${formattedContent}
+                        <span class="time">[${time}]</span>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="avatar hacker-avatar" style="background: #f00; box-shadow: 0 0 15px #f00;">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="message-content" style="background: rgba(30,0,0,0.8); border-color: #f00; color: #f00;">
+                        ${formattedContent}
+                        <span class="time">[${time}]</span>
+                    </div>
+                `;
+            }
+            
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            setTimeout(addCopyButtons, 100);
+        }
+
+        // ========== تنسيق الرسالة ==========
+        function formatMessage(text) {
+            if (!text) return '';
+            
+            let formatted = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+            
+            formatted = formatted.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
+                return `<pre><code class="language-${lang || 'python'}">${code.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`;
+            });
+            
+            formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+            formatted = formatted.replace(/\$ (.*)/g, '<span style="color: #0f0;">$ $1</span>');
+            formatted = formatted.replace(/\n/g, '<br>');
+            
+            return formatted;
+        }
+
+        // ========== حفظ المحادثة ==========
+        function saveChat() {
+            try {
+                localStorage.setItem('hacker_messages', JSON.stringify(messages));
+            } catch (e) {}
+        }
+
+        // ========== تحميل المحادثة ==========
+        function loadChat() {
+            try {
+                const saved = localStorage.getItem('hacker_messages');
+                if (saved) {
+                    messages = JSON.parse(saved);
+                    renderMessages();
+                }
+            } catch (e) {
+                renderMessages();
+            }
+        }
+
+        // ========== عرض جميع الرسائل ==========
+        function renderMessages() {
+            messagesDiv.innerHTML = '';
+            
+            if (!messages || messages.length === 0) {
+                const welcomeDiv = document.createElement('div');
+                welcomeDiv.className = 'message hacker-message bot';
+                welcomeDiv.innerHTML = `
+                    <div class="avatar hacker-avatar">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div class="message-content hacker-content">
+                        <div class="message-header">
+                            <span class="hacker-name">${BOT_NAME}</span>
+                            <span class="hacker-badge">ROOT</span>
+                        </div>
+                        <div class="hacker-greeting">
+                            <span class="prompt">$</span> SYSTEM READY
+                        </div>
+                        <div class="matrix-line"></div>
+                        <p class="hacker-command">>_ system status: <span class="online">ONLINE</span></p>
+                        <p class="hacker-command">>_ user: <span class="value">vip_saad</span></p>
+                        <div class="hacker-features">
+                            <span><i class="fas fa-skull"></i> UNLIMITED</span>
+                            <span><i class="fas fa-shield"></i> VIP</span>
+                            <span><i class="fas fa-eye"></i> WATCHING</span>
+                        </div>
+                        <p class="hacker-command">>_ العين تراقبك...</p>
+                        <span class="time">[الآن]</span>
+                    </div>
+                `;
+                messagesDiv.appendChild(welcomeDiv);
+                return;
+            }
+            
+            messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${msg.role}`;
+                
+                const time = new Date(msg.time).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const formattedContent = formatMessage(msg.content);
+                
+                if (msg.role === 'bot') {
+                    messageDiv.innerHTML = `
+                        <div class="avatar hacker-avatar">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <div class="message-content hacker-content">
+                            <div class="message-header">
+                                <span class="hacker-name">${BOT_NAME}</span>
+                                <span class="hacker-badge">ROOT</span>
+                            </div>
+                            ${formattedContent}
+                            <span class="time">[${time}]</span>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="avatar hacker-avatar" style="background: #f00; box-shadow: 0 0 15px #f00;">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div class="message-content" style="background: rgba(30,0,0,0.8); border-color: #f00; color: #f00;">
+                            ${formattedContent}
+                            <span class="time">[${time}]</span>
+                        </div>
+                    `;
+                }
+                
+                messagesDiv.appendChild(messageDiv);
+            });
+            
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            setTimeout(addCopyButtons, 500);
+        }
+
+        // ========== إظهار الإشعارات ==========
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `hacker-notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // ========== مراقبة حالة الاتصال ==========
+        window.addEventListener('online', () => {
+            showNotification('✅ SYSTEM ONLINE', 'success');
+            playReceiveSound();
+        });
+
+        window.addEventListener('offline', () => {
+            showNotification('❌ SYSTEM OFFLINE', 'error');
+            playErrorSound();
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // تأثيرات إضافية مرعبة
+        setInterval(() => {
+            if (hauntedEye && Math.random() < 0.1) {
+                hauntedEye.style.borderColor = '#f00';
+                setTimeout(() => {
+                    hauntedEye.style.borderColor = '#0f0';
+                }, 200);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
